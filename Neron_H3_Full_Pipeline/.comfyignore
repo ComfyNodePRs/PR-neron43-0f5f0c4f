@@ -3,8 +3,8 @@ __pycache__/
 *.part
 *.log
 last_selection.json
-**/vendor/
-**/sessions/
+vendor/
+sessions/
 *.safetensors
 *.gguf
 *.ckpt

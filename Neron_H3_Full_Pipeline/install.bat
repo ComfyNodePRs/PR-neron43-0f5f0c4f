@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal
 echo ============================================
-echo   Neron H3 Full Pipeline - установка нод
+echo   Neron H3 Full Pipeline - установка
 echo ============================================
 echo.
 set "COMFY=%~1"
@@ -13,18 +13,13 @@ if not exist "%COMFY%\custom_nodes" (
   exit /b 1
 )
 
-set "SRC=%~dp0custom_nodes"
-for %%p in (neron_h3_engine_v2 neron_autoprompter_studio neron_clarity_studio neron_video_combine NeronTheme) do (
-  echo - копирую %%p
-  xcopy "%SRC%\%%p" "%COMFY%\custom_nodes\%%p\" /E /I /Y /Q >nul
-)
-
-set "HAS_CR="
-for /d %%d in ("%COMFY%\custom_nodes\ComfyUI_Comfyroll_CustomNodes*") do set "HAS_CR=1"
-if not defined HAS_CR (
-  echo - скачиваю Comfyroll Custom Nodes (нужен для ноды "CR Prompt Text")
-  git clone https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes "%COMFY%\custom_nodes\ComfyUI_Comfyroll_CustomNodes"
-  if errorlevel 1 echo [!] git не найден - скачайте пак вручную: https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes
+set "DST=%COMFY%\custom_nodes\Neron_H3_Full_Pipeline"
+echo - копирую Neron_H3_Full_Pipeline в custom_nodes
+robocopy "%~dp0." "%DST%" /E /XD __pycache__ vendor sessions /XF last_selection.json *.part /NFL /NDL /NJH /NJS /NP >nul
+if errorlevel 8 (
+  echo [!] Не удалось скопировать файлы
+  pause
+  exit /b 1
 )
 
 echo - ставлю Python-зависимости

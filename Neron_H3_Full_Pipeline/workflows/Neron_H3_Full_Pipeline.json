@@ -5,9 +5,9 @@
   "last_link_id": 4085505771795471,
   "nodes": [
     {
-      "id": 41, "type": "CR Prompt Text", "title": "Промт",
+      "id": 41, "type": "NeronPromptText", "title": "Промт",
       "pos": [-5558.96, 7747.63], "size": [289.86, 297.92], "flags": {}, "order": 0, "mode": 0,
-      "properties": {"Node name for S&R": "CR Prompt Text"},
+      "properties": {"Node name for S&R": "NeronPromptText"},
       "inputs": [{"name": "prompt", "type": "STRING", "widget": {"name": "prompt"}, "link": null}],
       "outputs": [
         {"name": "prompt", "type": "STRING", "links": [3106786302955433]},

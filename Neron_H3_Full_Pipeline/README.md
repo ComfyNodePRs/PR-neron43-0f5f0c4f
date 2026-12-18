@@ -2,55 +2,61 @@
 
 Готовый рабочий процесс ComfyUI: **картинка + идея → автопромт (локальная LLM) → видео со звуком на MiniMax H3 → чистка/грейдинг кадров → сборка MP4**.
 
-В репозитории только те ноды, которые реально участвуют в этом workflow. Весь лишний Audio Studio, второй автопромтер и прочие ноды выкинуты.
-
----
-
-## Что внутри
-
-```
-Neron_H3_Full_Pipeline/
-├── workflows/
-│   └── Neron_H3_Full_Pipeline.json   ← граф (перетащить в ComfyUI)
-├── custom_nodes/
-│   ├── neron_h3_engine_v2/           🎥 Neron H3 Engine v2, 🎨 Neron H3 LoRA Stack v2
-│   ├── neron_autoprompter_studio/    🎬 AutoPrompter + камера (один автопромтер; LLM-бэкенд внутри)
-│   ├── neron_clarity_studio/         🎛 Neron Clarity — Main, 🎞 Neron Clarity — Frames
-│   ├── neron_video_combine/          Neron Video Combine (только сборка MP4)
-│   └── NeronTheme/                   🎨 Neron Theme (оформление холста)
-├── install.bat
-├── requirements.txt
-└── README.md
-```
-
-### Ноды рабочего процесса
-
-| Нода на холсте | Класс | Пак |
-|---|---|---|
-| 🎥 Neron H3 Engine v2 | `NeronH3EngineV2` | `neron_h3_engine_v2` |
-| 🎨 Neron H3 LoRA Stack v2 | `NeronH3LoraStackV2` | `neron_h3_engine_v2` |
-| 🎬 AutoPrompter + камера | `NeronAutoPrompterStudioV2` | `neron_autoprompter_studio` |
-| 🎛 Neron Clarity — основной блок / Main | `NeronClarityMain` | `neron_clarity_studio` |
-| 🎞 Neron Clarity — кадры / Frames | `NeronFrameGrade` | `neron_clarity_studio` |
-| Neron Video Combine | `NeronVideoCombine` | `neron_video_combine` |
-| Neron Theme 🎨 | `NeronThemeStudio` | `NeronTheme` |
-| Промт | `CR Prompt Text` | сторонняя: [Comfyroll](https://github.com/Suzie1/ComfyUI_Comfyroll_CustomNodes) |
-| Load Image / PreviewAny / Save Image (Advanced) | встроенные | ядро ComfyUI |
-
-> `CR Prompt Text` — из чужого пака Comfyroll, он не лежит в репозитории; `install.bat` скачивает его автоматически.
-> Все остальные ноды — из папок выше; в `neron_autoprompter_studio` встроен внутренний LLM-бэкенд, поэтому отдельного пакета «диалог» нет и в меню ровно один автопромтер.
+Всё собрано в один пакет для **ComfyUI Manager / Comfy Registry**: 5 паков нод + встроенная нода «Промт». Никаких лишних нод и сторонних паков (Comfyroll не нужен).
 
 ---
 
 ## Установка
 
-1. Возьмите папку `Neron_H3_Full_Pipeline` из репозитория [neron5480-cell/neron43](https://github.com/neron5480-cell/neron43) (или `git clone` всего репозитория).
-2. Запустите **`install.bat`** из папки `Neron_H3_Full_Pipeline` и укажите путь к своей папке `ComfyUI` (той, где лежит `custom_nodes`).
-   Скрипт скопирует ноды, скачает Comfyroll и поставит зависимости.
-   *Вручную:* скопируйте всё из `custom_nodes/` в `ComfyUI/custom_nodes/`, склонируйте Comfyroll туда же и выполните `pip install -r requirements.txt` в Python вашего ComfyUI.
-3. Перезапустите ComfyUI.
-4. Перетащите `workflows/Neron_H3_Full_Pipeline.json` на холст.
-5. В **Load Image** загрузите свою картинку (первый кадр), в ноде **Промт** напишите идею ролика — и запускайте.
+**Через ComfyUI Manager (рекомендуется):**
+
+1. ComfyUI Manager → **Custom Nodes Manager** → найти **Neron H3 Full Pipeline** → **Install**.
+2. Перезапустить ComfyUI.
+3. Взять workflow `workflows/Neron_H3_Full_Pipeline.json` из [репозитория](https://github.com/neron5480-cell/neron43/tree/main/Neron_H3_Full_Pipeline) и перетащить на холст.
+
+**Вручную:**
+
+1. Скопируйте всю папку `Neron_H3_Full_Pipeline` в `ComfyUI/custom_nodes/` (или запустите `install.bat` и укажите путь к ComfyUI).
+2. Установите зависимости: `pip install -r requirements.txt` в Python вашего ComfyUI.
+3. Перезапустите ComfyUI и откройте `workflows/Neron_H3_Full_Pipeline.json`.
+4. В **Load Image** загрузите свой первый кадр, в ноде **Промт** напишите идею ролика — и запускайте.
+
+---
+
+## Состав пакета
+
+```
+Neron_H3_Full_Pipeline/
+├── __init__.py                     ← корень пакета: собирает все ноды + «Промт»
+├── pyproject.toml                  ← метаданные Comfy Registry
+├── workflows/
+│   └── Neron_H3_Full_Pipeline.json
+├── web/                            ← общий интерфейс всех нод (JS)
+├── neron_h3_engine_v2/             🎥 Neron H3 Engine v2 + 🎨 H3 LoRA Stack v2
+├── neron_autoprompter_studio/      🎬 AutoPrompter + камера (LLM-бэкенд внутри)
+├── neron_clarity_studio/           🎛 Neron Clarity — Main + 🎞 Frames
+├── neron_video_combine/            Neron Video Combine (только сборка MP4)
+├── NeronTheme/                     🎨 Neron Theme
+├── install.bat
+├── requirements.txt
+└── README.md
+```
+
+### Ноды
+
+| Нода на холсте | Класс |
+|---|---|
+| 🎥 Neron H3 Engine v2 | `NeronH3EngineV2` |
+| 🎨 Neron H3 LoRA Stack v2 | `NeronH3LoraStackV2` |
+| 🎬 AutoPrompter + камера | `NeronAutoPrompterStudioV2` |
+| 🎛 Neron Clarity — основной блок / Main | `NeronClarityMain` |
+| 🎞 Neron Clarity — кадры / Frames | `NeronFrameGrade` |
+| Neron Video Combine | `NeronVideoCombine` |
+| Neron Theme 🎨 | `NeronThemeStudio` |
+| Промт | `NeronPromptText` |
+| Load Image / PreviewAny / Save Image (Advanced) | встроенные ноды ComfyUI |
+
+> Отдельного пакета `neron_dialog_autoprompter` и второго автопромтера нет: в `neron_autoprompter_studio` встроен только LLM-бэкенд (llama.cpp + `NeronMultiImageLLM`), который нужен ноде «AutoPrompter + камера».
 
 ---
 
@@ -91,7 +97,7 @@ Neron_H3_Full_Pipeline/
 Подойдёт любая vision-модель в GGUF с её `mmproj` — выберите её в ноде AutoPrompter.
 Сервер **llama.cpp** (`llama-server`) AutoPrompter скачивает сам при первом запуске в `neron_autoprompter_studio/vendor/`.
 
-Системный промт `H3_NSFW_Engine 1.txt` лежит в `custom_nodes/neron_autoprompter_studio/prompts/`.
+Системный промт `H3_NSFW_Engine 1.txt` лежит в `neron_autoprompter_studio/prompts/`.
 
 ---
 
