@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/neron5480-cell/neron43"
+Repository = "https://github.com/neron5480-cell/neron43/tree/main/Neron_H3_Full_Pipeline"
 Documentation = "https://github.com/neron5480-cell/neron43/tree/main/Neron_H3_Full_Pipeline#readme"
 "Bug Tracker" = "https://github.com/neron5480-cell/neron43/issues"
 
