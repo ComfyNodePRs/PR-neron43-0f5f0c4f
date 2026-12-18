@@ -52,7 +52,7 @@ def _raft():
         sd = torch.hub.load_state_dict_from_url(url, model_dir=d, progress=True, map_location="cpu")
         net = raft_large(weights=None, progress=False)
         net.load_state_dict(sd)
-        net.eval()
+        net.train(False)
         _MODEL["net"] = net
         return net
     except Exception as e:  # never break the run over the flow model
