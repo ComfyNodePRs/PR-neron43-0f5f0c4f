@@ -1,7 +1,7 @@
 [project]
 name = "neron-h3-full-pipeline"
 description = "Готовый процесс ComfyUI: картинка + идея → локальная LLM → видео со звуком MiniMax H3 → Neron Clarity → MP4. 7 нод, один пакет, только нужное."
-version = "1.0.1"
+version = "1.0.2"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = [
@@ -19,3 +19,4 @@ Documentation = "https://github.com/neron5480-cell/neron43/tree/main/Neron_H3_Fu
 [tool.comfy]
 PublisherId = "neron"
 DisplayName = "🎥 Neron H3 Full Pipeline"
+Icon = "https://raw.githubusercontent.com/neron5480-cell/neron43/main/Neron_H3_Full_Pipeline/icon.jpg"
