@@ -1,0 +1,8 @@
+[project]
+name = "neron_autoprompter_studio"
+version = "0.7.0"
+description = "Neron AutoPrompter with camera direction, one-click setup (server + model download), expert mode, RU/EN and reset."
+license = { text = "MIT" }
+
+[tool.comfy]
+DisplayName = "Neron AutoPrompter Studio"

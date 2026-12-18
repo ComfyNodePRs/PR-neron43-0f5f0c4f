@@ -1,10 +1,65 @@
-Одна нода вместо двадцати. Пишете, что нарисовать, хоть по-русски, и получаете картинку до 2K на Krea 2 Turbo (официальные модели Comfy-Org).
+# Neron Nodes for ComfyUI
 
-• 🎨 Автопромптер для лёгких сцен. Готовый промпт виден на ноде.
-• 📝 Большой редактор и вход prompt_text — для сложных сцен со своим подробным промптом. Пример в процессе.
-• Форма кадра, 1K / 1.5K / 2K, резкость.
-• Модели нода качает сама (📥). ≈ 1 мин на 2K, RTX 16 ГБ.
+Здесь два проекта для ComfyUI:
 
-Установка: ComfyUI Manager → Neron Image — Krea 2 (Comfy Registry) или GitHub: [github.com/neron5480-cell/neron43](https://github.com/neron5480-cell/neron43/tree/main)
+| Проект | Что это | Где ставить |
+|---|---|---|
+| **Neron H3 Full Pipeline** | Картинка + идея → автопромт (локальная LLM) → видео со звуком на MiniMax H3 → чистка/грейдинг кадров → MP4. Только 5 нужных паков нод, без лишнего. | Этот репозиторий, папка [`Neron_H3_Full_Pipeline`](Neron_H3_Full_Pipeline/) |
+| **Neron Image — Krea 2** | Одна нода вместо двадцати: text-to-image до 2K на Krea 2 Turbo, автопромптер, RU/EN, тема. | ComfyUI Manager → **Neron Image — Krea 2** (Comfy Registry) или папка [`ComfyUI-NeronImage`](ComfyUI-NeronImage/) |
 
-EN: One node instead of twenty. Write what to draw in any language and get up to 2K with Krea 2 Turbo (official Comfy-Org models). Prompter for light scenes; a big editor and a prompt_text input for complex scenes with your own detailed prompt (example in the workflow). Aspect, 1K / 1.5K / 2K, sharpness; models download themselves. ≈ 1 min at 2K on a 16 GB RTX. Install: ComfyUI Manager → Neron Image — Krea 2 (Comfy Registry) or GitHub: github.com/neron5480-cell/neron43
+---
+
+## 1. Neron H3 Full Pipeline (новый)
+
+Готовый рабочий процесс ComfyUI: картинка и идея ролика → локальная LLM пишет подробный промт → MiniMax H3 генерирует видео со звуком → Neron Clarity стабилизирует, убирает мерцание, грейдит и обрабатывает звук → Neron Video Combine собирает MP4.
+
+**Состав — только то, что реально используется в графе:**
+
+```
+Neron_H3_Full_Pipeline/
+├── workflows/Neron_H3_Full_Pipeline.json
+├── custom_nodes/
+│   ├── neron_h3_engine_v2/         🎥 Neron H3 Engine v2 + 🎨 H3 LoRA Stack v2
+│   ├── neron_autoprompter_studio/  🎬 AutoPrompter + камера (один автопромтер, LLM-бэкенд внутри)
+│   ├── neron_clarity_studio/       🎛 Neron Clarity — Main + 🎞 Frames
+│   ├── neron_video_combine/        Neron Video Combine (только сборка MP4)
+│   └── NeronTheme/                 🎨 Neron Theme
+├── install.bat
+├── requirements.txt
+└── README.md
+```
+
+**Установка:**
+
+1. Склонируйте репозиторий:
+   ```bat
+   git clone https://github.com/neron5480-cell/neron43.git
+   ```
+2. Запустите `Neron_H3_Full_Pipeline\install.bat` и укажите путь к папке `ComfyUI` (где лежит `custom_nodes`).
+   Скрипт скопирует 5 паков нод, поставит зависимости и при необходимости скачает Comfyroll (для ноды «Промт»).
+3. Перезапустите ComfyUI.
+4. Перетащите `Neron_H3_Full_Pipeline/workflows/Neron_H3_Full_Pipeline.json` на холст.
+5. В **Load Image** загрузите свой первый кадр, в ноде **Промт** напишите идею ролика — и запускайте.
+
+**Модели** (≈ 44.5 ГБ H3 + ≈ 11.4 ГБ LLM) ноды умеют докачивать сами; список файлов, ссылки и требования — в [`Neron_H3_Full_Pipeline/README.md`](Neron_H3_Full_Pipeline/README.md).
+
+Турбо-LoRA `minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors` берётся из репозитория авторов [lightx2v/Minimax-h3-Turbo](https://huggingface.co/lightx2v/Minimax-h3-Turbo).
+
+---
+
+## 2. Neron Image — Krea 2
+
+Одна нода для генерации картинок по тексту до 2K на Krea 2 Turbo (официальные модели Comfy-Org): автопромптер для лёгких сцен, большой редактор и вход `prompt_text` для сложных сцен, форма кадра 1K / 1.5K / 2K, резкость, RU/EN-интерфейс и тема.
+
+**Установка:**
+
+- **ComfyUI Manager** → найдите **Neron Image — Krea 2** → Install (Comfy Registry), или
+- вручную: скопируйте папку [`ComfyUI-NeronImage`](ComfyUI-NeronImage/) в `ComfyUI/custom_nodes/` и перезапустите ComfyUI.
+- Рабочий процесс: [`ComfyUI-NeronImage/workflows/Neron_Image_Krea2.json`](ComfyUI-NeronImage/workflows/Neron_Image_Krea2.json).
+- Подробности: [`ComfyUI-NeronImage/README.md`](ComfyUI-NeronImage/README.md) (English: [`README_EN.md`](ComfyUI-NeronImage/README_EN.md)).
+
+---
+
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE).

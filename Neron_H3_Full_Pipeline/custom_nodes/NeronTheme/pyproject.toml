@@ -1,0 +1,8 @@
+[project]
+name = "neron-theme"
+version = "1.1.0"
+description = "Neron Theme: ComfyUI themes with a single-language UI and an RU / EN switch."
+license = { text = "MIT" }
+
+[tool.comfy]
+DisplayName = "Neron Theme"

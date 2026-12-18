@@ -1,0 +1,9 @@
+[project]
+name = "neron_h3_engine_v2"
+version = "2.2.0"
+description = "Neron H3 engine v2: MiniMax H3 video+audio generator. v2.1: models and fine settings hidden in expert mode, missing H3 files download themselves."
+requires-python = ">=3.10"
+
+[tool.comfy]
+PublisherId = "local"
+DisplayName = "Neron H3 Engine v2"
