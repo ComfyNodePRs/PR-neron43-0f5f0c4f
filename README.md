@@ -31,6 +31,8 @@ Neron_H3_Full_Pipeline/
 └── README.md
 ```
 
+**Автономные ноды — работают не только с H3:** **AutoPrompter + камера** (любая GGUF-модель + любой системный промт → `STRING` для любого движка) и **Neron Clarity** (обработка любых `IMAGE`-кадров и звука: стабилизация, антимерцание, грейдинг) не привязаны к MiniMax H3. Их можно использовать с **Wan, LTX Video** и другими движками ComfyUI. К H3 привязан только сам `Neron H3 Engine v2`.
+
 **Установка:**
 
 1. **ComfyUI Manager** → найти **Neron H3 Full Pipeline** → **Install** → перезапустить ComfyUI.
